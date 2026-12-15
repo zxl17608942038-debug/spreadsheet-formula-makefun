@@ -1,0 +1,5 @@
+import os
+ENTRY = 'THE 1-FORMULA LIST CLEANER (Google Sheets, paste in C2)\n=ARRAYFORMULA(SORT(UNIQUE(FILTER(TRIM(A2:A),A2:A<>""))))\nWhat it does: takes a messy pasted column (extra spaces, blanks, duplicates), trims every cell, drops blanks, removes duplicates and sorts A-Z, spilling the clean list down column C. No helper columns, no drag-down, updates itself when A changes.\nExample A2:A7 -> C2:C5\n"  banana " -> apple\napple        -> banana\n""           -> cherry\nbanana\n" cherry"\napple\nUse when: cleaning sign-up lists, SKUs, tags or names before a mail merge, pivot or lookup; replaces an hour of Find&Replace, Remove Duplicates and Sort on hundreds of rows.\nError checklist: #REF! = clear cells below/right of C2 so it can spill. Numbers stored as text sort oddly: wrap source with VALUE where needed. Case variants (Apple/apple) count as one in UNIQUE; standardise with LOWER(TRIM(...)) inside if case matters. Empty result: check A2:A really has data and no leading apostrophes.'
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt","w",encoding="utf-8") as f:
+    f.write(ENTRY+"\n")
